@@ -37,11 +37,6 @@
         "manifest": "https://github.com/AngryBeaver/bsa-a5e/releases/latest/download/module.json"
       },
       {
-        "id": "bsa-cyberpunk-red-core",
-        "type": "module",
-        "manifest": "https://github.com/AngryBeaver/bsa-cyberpunk-red-core/releases/latest/download/module.json"
-      },
-      {
         "id": "bsa-D35E",
         "type": "module",
         "manifest": "https://github.com/AngryBeaver/bsa-d35e/releases/latest/download/module.json"
@@ -52,19 +47,9 @@
         "manifest": "https://github.com/AngryBeaver/bsa-dnd4e/releases/latest/download/module.json"
       },
       {
-        "id": "bsa-dnd5e",
-        "type": "module",
-        "manifest": "https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json"
-      },
-      {
         "id": "bsa-fallout",
         "type": "module",
         "manifest": "https://github.com/AngryBeaver/bsa-fallout/releases/latest/download/module.json"
-      },
-      {
-        "id": "bsa-pf2e",
-        "type": "module",
-        "manifest": "https://github.com/AngryBeaver/bsa-pf2e/releases/latest/download/module.json"
       },
       {
         "id": "bsa-pf1",
@@ -94,7 +79,7 @@
     ]
   },
   "compatibility": {
-    "minimum": "11",
+    "minimum": "13",
     "verified": "14"
   }
 }

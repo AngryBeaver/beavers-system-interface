@@ -26,7 +26,11 @@ BSI.
 | System | id | was |
 |---|---|---|
 | Call of Cthulhu 7th Edition | `CoC7` | – (built in from the start) |
+| Cyberpunk RED | `cyberpunk-red-core` | bsa-cyberpunk-red-core |
+| Daggerheart | `daggerheart` | – (new) |
+| Dungeons & Dragons Fifth Edition | `dnd5e` | bsa-dnd5e |
 | Fabula Ultima | `projectfu` | bsa-projectfu |
+| Pathfinder Second Edition | `pf2e` | bsa-pf2e |
 | Stars Without Number Revised | `swnr` | bsa-swnr |
 
 A built-in adapter **wins** over a separately installed bsa-x module for the same system: that module's

@@ -9,16 +9,20 @@
 import { coc7 } from "./CoC7/index.js";
 import { projectfu } from "./projectfu/index.js";
 import { swnr } from "./swnr/index.js";
+import { dnd5e } from "./dnd5e/index.js";
+import { pf2e } from "./pf2e/index.js";
+import { cyberpunkRedCore } from "./cyberpunk-red-core/index.js";
+import { daggerheart } from "./daggerheart/index.js";
 
 export interface BuiltinBsa {
   /** game.system.id this adaptation is for, also the directory name */
   system: string;
   create: () => SystemApi;
-  /** created on "ready", when game.i18n is available */
+  /** created on "ready", when game.i18n is available; synchronous: "beavers-system-interface.ready" follows at once */
   testClasses: () => TestClass<any>[];
 }
 
-const BUILTIN: BuiltinBsa[] = [coc7, projectfu, swnr];
+const BUILTIN: BuiltinBsa[] = [coc7, projectfu, swnr, dnd5e, pf2e, cyberpunkRedCore, daggerheart];
 
 export function builtinBsa(systemId: string): BuiltinBsa | undefined {
   return BUILTIN.find((b) => b.system === systemId);

@@ -1,3 +1,12 @@
+## 2.6.0
+- needs Foundry v13 or newer (was v11): the built-in adapters use ApplicationV2
+- dnd5e: included, was bsa-dnd5e 2.2.0; the module bsa-dnd5e is no longer needed and can be uninstalled
+- dnd5e: the tool list of the tool check stays as it was (the setting keeps its place); "Configure tools available" is now in the settings of Beaver's System Interface
+- pf2e: included, was bsa-pf2e 1.2.2; the module bsa-pf2e is no longer needed and can be uninstalled
+- cyberpunk-red-core: included, was bsa-cyberpunk-red-core 1.4.0; the module bsa-cyberpunk-red-core is no longer needed and can be uninstalled
+- daggerheart: new, Daggerheart (Foundryborne, Foundry v14): trait checks with a difficulty, rolled with the system's duality roll (its dialog and chat card; a critical succeeds whatever the difficulty); gold as coins, handfuls, bags and chests (only those the world's homebrew settings enable, 10 make the next); loot items
+- cyberpunk-red-core: works with Cyberpunk RED 0.93 (Foundry v13): the crafting tab opens on its ApplicationV2 sheet, skill and stat checks read the total of 0.93's rolls
+
 ## 2.5.0
 - CoC7: included, Call of Cthulhu 7th Edition (CoC7 9.x, Foundry v13 and v14)
 - CoC7: skill, characteristic/luck and sanity checks, rolled with CoC7's own roll dialog and chat card; the recipe sets the required success (regular, hard, extreme)
