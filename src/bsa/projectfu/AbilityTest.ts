@@ -110,7 +110,8 @@ class AbilityTestCustomized implements Test<"primary" | "secondary" | "dc"> {
         const roll = await rollAbility(actor, this.data.primary, this.data.secondary);
         return {
             success: (roll >= (this.data.dc || 0)) ? 1 : 0,
-            fail: (roll < (this.data.dc || 0)) ? 1 : 0
+            fail: (roll < (this.data.dc || 0)) ? 1 : 0,
+            margin: roll - (Number(this.data.dc) || 0)
         }
     }
 

@@ -173,7 +173,13 @@ declare global {
 
     interface TestResult {
         success: number,
-        fail: number
+        fail: number,
+        /**
+         * how far the roll was above (+) or below (-) what it needed, in the system's own measure: total - DC for a
+         * roll against a DC (d20 systems), success levels in CoC7 and wfrp4e. Empty when the system has no such measure
+         * (e.g. IncrementStep) or the roll was not made. Only comparable within one system.
+         */
+        margin?: number
     }
 
     interface InitiatorData {

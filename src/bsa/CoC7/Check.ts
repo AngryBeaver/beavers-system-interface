@@ -53,9 +53,11 @@ export function commonFields(): Record<"level" | "maxSuccesses", InputField> {
 export function countResult(result: CheckResult | null, level: any, maxSuccesses: any): TestResult {
   if (!result) return { success: 0, fail: 0 }; // roll dialog closed without rolling: the check can be rolled again
   const required = Number(level) || LEVEL.regular;
-  if (result.isFumble || result.successLevel < required) return { success: 0, fail: 1 };
+  // margin: success levels above (+) or below (-) the required one; a fumble counts one level below a failure
+  const margin = (result.isFumble ? LEVEL.failure - 1 : Number(result.successLevel)) - required;
+  if (result.isFumble || result.successLevel < required) return { success: 0, fail: 1, margin };
   const max = Math.max(1, Math.floor(Number(maxSuccesses) || 1));
-  return { success: Math.min(max, 1 + result.successLevel - required), fail: 0 };
+  return { success: Math.min(max, 1 + result.successLevel - required), fail: 0, margin };
 }
 
 function successLevelOf(r: any): number {

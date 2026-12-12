@@ -10,6 +10,11 @@
     "SystemAdaptionNeededAdditional": "You need to register your module on beavers system interface if you want access those methods without error",
     "NoModulesRegistered": "There is no module registered that requires beavers-system-interface.",
     "NoImplementationRegistered": "There is no system specific adaption module available, only some methods will work in this mode.",
+    "oldModule": {
+      "active": "The adapter for {system} is now built into Beaver's System Interface. The module <b>{module}</b> is no longer needed and is ignored: deactivate it and uninstall it.",
+      "inactive": "The adapter for {system} is now built into Beaver's System Interface. The module <b>{module}</b> is no longer needed: you can uninstall it.",
+      "settings": "Its settings stay: you find them now in the settings of Beaver's System Interface."
+    },
     "select-dialog": {
       "title": "Selection",
       "preselection": "choose"

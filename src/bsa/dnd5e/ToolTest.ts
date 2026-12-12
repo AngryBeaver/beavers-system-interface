@@ -73,7 +73,8 @@ class ToolTestCustomized implements Test<"tool"|"dc"> {
         roll = fixReadySetRoll(roll);
         return {
             success:roll.total>=this.data.dc?1:0,
-            fail: roll.total<this.data.dc?1:0
+            fail: roll.total<this.data.dc?1:0,
+            margin: roll.total - Number(this.data.dc)
         }
     }
 

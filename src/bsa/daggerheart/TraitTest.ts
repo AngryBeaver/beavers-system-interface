@@ -45,7 +45,7 @@ class AbilityTestCustomized implements Test<"ability" | "difficulty"> {
     const roll: any = await beaversSystemInterface.actorRollAbility(actor, this.data.ability);
     if (!roll) throw new Error("the trait roll was cancelled");
     const success = roll.isCritical || roll.total >= Number(this.data.difficulty);
-    return { success: success ? 1 : 0, fail: success ? 0 : 1 };
+    return { success: success ? 1 : 0, fail: success ? 0 : 1, margin: roll.total - Number(this.data.difficulty) };
   };
 
   public render = (): string => {

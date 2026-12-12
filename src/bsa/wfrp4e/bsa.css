@@ -1,0 +1,104 @@
+.application.no-theme{
+    --beavers-primary-color: var(--color-grey1);
+    --beavers-primary-color-highlight: var(--color-grey2);
+    --beavers-primary-bg-color: rgba(0, 0, 0, 0.1);
+    --beavers-primary-bg-color-highlight: rgba(0, 0, 0, 0.3);
+    --beavers-secondary-color: #000;
+    --beavers-secondary-color-highlight: var(--color-dark-1);
+
+    --beavers-color: var(--color-dark-4);
+    --beavers-color-highlight: var(--color-dark-3);
+    --beavers-border-color: var(--color-light-1);
+    --beavers-border-color-highlight: #fff;
+    --beavers-header-color:  var(--color-dark-2);
+    --beavers-header-color-highlight: var(--color-dark-1);
+    --beavers-background-color: rgba(0, 0, 0, 0.1);
+    --beavers-background-color-highlight: rgba(0, 0, 0, 0.3);
+
+    --beavers-item-color: #ccc;
+    --beavers-item-color-highlight: #ddd;
+    --beavers-item-border-color: #000;
+    --beavers-item-border-color-highlight: #ccc;
+    --beavers-item-header-color: var(--color-text-primary);
+    --beavers-item-header-color-highlight: var(--color-text-secondary);
+    --beavers-item-background-color: rgba(255, 255, 255, 0.1);
+    --beavers-item-background-color-highlight: rgba(255, 255, 255, 0.2);
+
+    --beavers-chat-color: var(--beavers-color);
+    --beavers-chat-color-highlight: var(--beavers-color-highlight);
+    --beavers-chat-border-color: var(--beavers-border-color);
+    --beavers-chat-border-color-highlight:  var(--beavers-border-color-highlight);
+    --beavers-chat-header-color: var(--beavers-header-color);
+    --beavers-chat-header-color-highlight: var(--color-dark-1);
+    --beavers-chat-background-color: rgba(0, 0, 0, 0.05);
+    --beavers-chat-background-color-highlight: rgba(0, 0, 0, 0.3);
+
+    --beavers-actor-color: #ccc;
+    --beavers-actor-color-highlight: #ddd;
+    --beavers-actor-border-color:  #000;
+    --beavers-actor-border-color-highlight: #ccc;
+    --beavers-actor-header-color: var(--color-text-primary);
+    --beavers-actor-header-color-highlight: var(--color-text-secondary);
+    --beavers-actor-background-color: var(--beavers-background-color);
+    --beavers-actor-background-color-highlight: var(--beavers-background-color-highlight);
+}
+body {
+    --beavers-primary-color: var(--color-grey1);
+    --beavers-primary-color-highlight: var(--color-grey2);
+    --beavers-primary-bg-color: rgba(0, 0, 0, 0.1);
+    --beavers-primary-bg-color-highlight: rgba(0, 0, 0, 0.3);
+    --beavers-secondary-color: #000;
+    --beavers-secondary-color-highlight: var(--color-dark-1);
+
+    --beavers-color: var(--color-dark-4);
+    --beavers-color-highlight: var(--color-dark-3);
+    --beavers-border-color: var(--color-light-1);
+    --beavers-border-color-highlight: #fff;
+    --beavers-header-color:  var(--color-dark-2);
+    --beavers-header-color-highlight: var(--color-dark-1);
+    --beavers-background-color: rgba(0, 0, 0, 0.1);
+    --beavers-background-color-highlight: rgba(0, 0, 0, 0.3);
+
+    --beavers-item-color: #333;
+    --beavers-item-color-highlight: #ddd;
+    --beavers-item-border-color: var(--color-light-5);
+    --beavers-item-border-color-highlight:var(--color-light-6);
+    --beavers-item-header-color: var(--color-text-primary);
+    --beavers-item-header-color-highlight: var(--color-text-secondary);
+    --beavers-item-background-color: rgba(0, 0, 0, 0.1);
+    --beavers-item-background-color-highlight: rgba(0, 0, 0, 0.05);
+
+    --beavers-chat-color: var(--beavers-color);
+    --beavers-chat-color-highlight: var(--beavers-color-highlight);
+    --beavers-chat-border-color: var(--beavers-border-color);
+    --beavers-chat-border-color-highlight:  var(--beavers-border-color-highlight);
+    --beavers-chat-header-color: var(--beavers-header-color);
+    --beavers-chat-header-color-highlight: var(--color-dark-1);
+    --beavers-chat-background-color: rgba(0, 0, 0, 0.05);
+    --beavers-chat-background-color-highlight: rgba(0, 0, 0, 0.3);
+
+    --beavers-actor-color: #333;
+    --beavers-actor-color-highlight: #444;
+    --beavers-actor-border-color: var(--color-light-5);
+    --beavers-actor-border-color-highlight:var(--color-light-6);
+    --beavers-actor-header-color:  var(--color-dark-4);
+    --beavers-actor-header-color-highlight: var(--color-dark-5);
+    --beavers-actor-background-color: rgba(var(--color-light-5), 0.1);
+    --beavers-actor-background-color-highlight: rgba(0, 0, 0, 0.05);
+}
+/*
+  Crafting tab (and any other beavers tab) inside wfrp4e actor sheets.
+
+  wfrp4e's own theme draws the actor sheet on parchment whatever Foundry's colour scheme is, but it does not reset
+  the text colours, so with Foundry's dark theme the sheet passes a light text colour down. The crafting tab takes
+  its text, lines and hovers from currentColor, which turns it into light-on-parchment.
+  With the wfrp4e theme switched off (.no-theme) the sheet follows Foundry's theme, so nothing is changed there.
+*/
+.wfrp4e.actor.sheet.application:not(.no-theme) .beavers-actor-tab.tab {
+    color-scheme: light;
+    --color-text-primary: var(--color-grey1, #191813);
+    --color-text-secondary: var(--color-grey2, #4b4a44);
+    --color-text-subtle: var(--color-grey2, #4b4a44);
+    --color-text-emphatic: #000;
+    color: var(--color-text-primary);
+}

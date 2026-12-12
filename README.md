@@ -29,9 +29,14 @@ BSI.
 | Cyberpunk RED | `cyberpunk-red-core` | bsa-cyberpunk-red-core |
 | Daggerheart | `daggerheart` | – (new) |
 | Dungeons & Dragons Fifth Edition | `dnd5e` | bsa-dnd5e |
+| Level Up: Advanced 5th Edition | `a5e` | bsa-a5e |
 | Fabula Ultima | `projectfu` | bsa-projectfu |
+| Pathfinder First Edition | `pf1` | bsa-pf1 |
 | Pathfinder Second Edition | `pf2e` | bsa-pf2e |
+| Savage Worlds Adventure Edition | `swade` | bsa-swade |
+| Starfinder Second Edition | `sf2e` | – (new) |
 | Stars Without Number Revised | `swnr` | bsa-swnr |
+| Warhammer Fantasy Roleplay 4th / 5th Edition | `wfrp4e` | bsa-wfrp4e |
 
 A built-in adapter **wins** over a separately installed bsa-x module for the same system: that module's
 implementation and its test types are ignored (see the browser console). You can uninstall such a bsa-x module.

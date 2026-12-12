@@ -56,7 +56,8 @@ class SkillTestCustomized implements Test<"skill"|"dc"> {
         }
         return {
             success:roll.total>=this.data.dc?1:0,
-            fail: roll.total<this.data.dc?1:0
+            fail: roll.total<this.data.dc?1:0,
+            margin: roll.total - Number(this.data.dc)
         }
     }
 

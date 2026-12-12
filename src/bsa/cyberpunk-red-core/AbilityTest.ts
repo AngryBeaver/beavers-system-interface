@@ -55,7 +55,8 @@ class AbilityTestCustomized implements Test<"ability"|"dc"> {
         const roll = await beaversSystemInterface.actorRollAbility(actor,this.data.ability);
         return {
             success:(roll.total>=(this.data.dc||0))?1:0,
-            fail: (roll.total<(this.data.dc||0))?1:0
+            fail: (roll.total<(this.data.dc||0))?1:0,
+            margin: roll.total - (Number(this.data.dc) || 0)
         }
     }
 

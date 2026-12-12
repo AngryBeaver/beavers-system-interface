@@ -33,7 +33,13 @@ export class Settings {
         });
         const version = Settings.get(Settings.VERSION);
         if(!version  || version < 210){
-            const toolConfig = (game as any)["settings"].get("beavers-crafting", "toolConfig;");
+            // the tool list of crafting before 2.1.0; not registered in a new world (reading it would throw)
+            let toolConfig: any;
+            try {
+                toolConfig = (game as any)["settings"].get("beavers-crafting", "toolConfig;");
+            } catch (e) {
+                toolConfig = undefined;
+            }
             if(toolConfig && toolConfig.length > 0){
                 Settings.set(Settings.TOOL_CONFIG,toolConfig);
             }

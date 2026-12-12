@@ -4,11 +4,13 @@ import {Settings} from "./Settings.js";
 import {registerHandleBars} from "./handlebars/beavers-test.js";
 import {getMyTemplate} from "./legacySupport.js";
 import {builtinBsa, loadBsaCss} from "./bsa/index.js";
+import {registerOldModuleSetting, noticeOldModules} from "./bsa/oldModules.js";
 
 export const NAMESPACE = "beavers-system-interface";
 
 Hooks.once('init', async function () {
     Settings.init();
+    registerOldModuleSetting();
     globalThis.beaversSystemInterface = new CoreSystem();
     if(!game[NAMESPACE])game[NAMESPACE]=beaversSystemInterface;
     // built-in adaptation first: separately installed bsa modules register in the hook below and are then ignored
@@ -33,4 +35,6 @@ Hooks.on("ready",async function () {
     Hooks.call("beavers-system-interface.ready");
     import("./interaction/IncrementStep.js");
     registerHandleBars();
+    // the old bsa module of a built-in adapter is still installed: tell the Gamemasters (once per release)
+    if (builtinBsa(game.system.id)) noticeOldModules(game.system.id).catch((e) => console.error("Beavers System Interface | old module notice:", e));
 });

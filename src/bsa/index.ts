@@ -13,6 +13,11 @@ import { dnd5e } from "./dnd5e/index.js";
 import { pf2e } from "./pf2e/index.js";
 import { cyberpunkRedCore } from "./cyberpunk-red-core/index.js";
 import { daggerheart } from "./daggerheart/index.js";
+import { a5e } from "./a5e/index.js";
+import { pf1 } from "./pf1/index.js";
+import { swade } from "./swade/index.js";
+import { wfrp4e } from "./wfrp4e/index.js";
+import { sf2e } from "./sf2e/index.js";
 
 export interface BuiltinBsa {
   /** game.system.id this adaptation is for, also the directory name */
@@ -22,7 +27,7 @@ export interface BuiltinBsa {
   testClasses: () => TestClass<any>[];
 }
 
-const BUILTIN: BuiltinBsa[] = [coc7, projectfu, swnr, dnd5e, pf2e, cyberpunkRedCore, daggerheart];
+const BUILTIN: BuiltinBsa[] = [coc7, projectfu, swnr, dnd5e, pf2e, cyberpunkRedCore, daggerheart, a5e, pf1, swade, wfrp4e, sf2e];
 
 export function builtinBsa(systemId: string): BuiltinBsa | undefined {
   return BUILTIN.find((b) => b.system === systemId);

@@ -1,3 +1,17 @@
+## 2.7.0
+- the result of a check has a margin: how far the roll was above (+) or below (-) what it needed, in the system's own measure (`TestResult.margin`, a number; empty where a system has none, e.g. IncrementStep). Beaver's Crafting 5.2 passes it on to recipe code as `info.result.margin`
+  - total − DC: dnd5e (skill, ability, tool), a5e, pf1, pf2e, sf2e, cyberpunk-red-core, swnr, projectfu, daggerheart (total − difficulty), swade (total − target number)
+  - success levels: CoC7 (levels above / below the required one; a fumble one below a failure), wfrp4e (SL)
+- a5e: included, was bsa-a5e 1.3.0; the module bsa-a5e is no longer needed and can be uninstalled
+- pf1: included, was bsa-pf1 1.1.1; the module bsa-pf1 is no longer needed and can be uninstalled. The custom skills stay (now in the settings of Beaver's System Interface)
+- swade: included, was bsa-swade 1.3.1; the module bsa-swade is no longer needed and can be uninstalled. The additional skills stay (now in the settings of Beaver's System Interface)
+- wfrp4e: included, was bsa-wfrp4e 1.2.2; the module bsa-wfrp4e is no longer needed and can be uninstalled. The additional skills and "allow critical rolls" stay (now in the settings of Beaver's System Interface)
+- sf2e (Starfinder Second Edition): new, built in. Skill checks (with margin) and credits as currency (on the credstick, as the system keeps them; UPB stay items and can be used as ingredients). Needs Foundry 14.371 as sf2e itself
+- the old bsa module of a built-in adapter (e.g. bsa-pf1) still installed: the Gamemasters get a whisper in the chat that it is no longer needed (ignored if active, can be uninstalled), once per release of Beaver's System Interface
+- no longer recommends installing bsa-a5e, bsa-pf1, bsa-swade, bsa-swnr and bsa-wfrp4e: they are built in
+- pf1, swade: a roll dialog closed without rolling no longer throws; the check can be rolled again
+- dnd5e: a new world failed at start since 2.6.0 ("beavers-crafting.toolConfig;" is not a registered game setting): the move of the old tool list read a setting that only worlds of crafting before 2.1 have. Beaver's Crafting was not ready in such a world
+
 ## 2.6.0
 - needs Foundry v13 or newer (was v11): the built-in adapters use ApplicationV2
 - dnd5e: included, was bsa-dnd5e 2.2.0; the module bsa-dnd5e is no longer needed and can be uninstalled
