@@ -1,13 +1,25 @@
 // Pathfinder 1e (pf1). Was the module bsa-pf1, which is no longer needed.
+import { currentSkillId } from "./Pf1.js";
 
 export class SkillTest implements TestClass<"skill"|"dc"> {
     public type:string =  "SkillTest"
-    _choices:{[key:string]:{text:string, img?:string}} = {};
-    constructor(){
-        this._choices = beaversSystemInterface.configSkills.reduce((object, skill) => {
+    #choices?:{[key:string]:{text:string, img?:string}};
+
+    /** read when first needed: pf1 12 reads its skills from the compendiums only when the world is ready */
+    get _choices():{[key:string]:{text:string, img?:string}} {
+        if (this.#choices) return this.#choices;
+        const skills = beaversSystemInterface.configSkills;
+        const choices = skills.reduce((object, skill) => {
             object[skill.id] = { text: skill.label };
             return object;
-        }, {})
+        }, {});
+        if (skills.length) this.#choices = choices;
+        return choices;
+    }
+
+    /** the choice of a skill id, also of an id from pf1 11 (e.g. "acr") */
+    choiceOf(skillId: string) {
+        return this._choices[skillId] ?? this._choices[currentSkillId(skillId)];
     }
     public create(data:Record<"skill"|"dc",any>){
         const result = new SkillTestCustomized();
@@ -63,7 +75,7 @@ class SkillTestCustomized implements Test<"skill"|"dc"> {
     }
 
     public render = (): string => {
-        const skill = this.parent._choices[this.data.skill]?.text||"process";
+        const skill = this.parent.choiceOf(this.data.skill)?.text||"process";
         return `${skill}:dc ${this.data.dc}`;
     };
 

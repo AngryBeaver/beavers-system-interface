@@ -1,5 +1,18 @@
 // Pathfinder 1e (pf1). Was the module bsa-pf1, which is no longer needed.
+// Supports pf1 11 (Foundry 13) and pf1 12 (Foundry 14): pf1 12 keeps skills as items, its rolls return
+// {roll, message} and its sheets use ApplicationV2.
 import { Settings } from "./Settings.js";
+
+/** a skill id of a recipe made with pf1 11 (e.g. "acr") as pf1 12 names it ("acrobatics"); else unchanged */
+export function currentSkillId(skillId: string): string {
+    const getSkillId = (globalThis as any).pf1?.utils?.compat?.getSkillId;
+    if (!skillId || !getSkillId) return skillId;
+    try {
+        return getSkillId(skillId, { warn: false }) ?? skillId;
+    } catch {
+        return skillId;
+    }
+}
 
 export class Pf1 implements SystemApi {
 
@@ -10,7 +23,18 @@ export class Pf1 implements SystemApi {
     get id() {
         return "pf1";
     }
+
+    get isV12(): boolean {
+        return parseInt((game as any).system.version) >= 12;
+    }
+
     async actorRollSkill(actor, skillId){
+        const id = this.isV12 ? this._skillIdV12(actor, skillId) : this._skillIdLegacy(actor, skillId);
+        return this._rollOf(await actor.rollSkill(id));
+    }
+
+    /** pf1 11: an id of system.skills, or the name of a (sub)skill */
+    _skillIdLegacy(actor, skillId: string): string {
         if(!Object.keys(actor.system.skills).includes(skillId)){
             Object.entries(actor.system.skills).forEach(([id,skill])=>{
                 // @ts-ignore
@@ -29,20 +53,36 @@ export class Pf1 implements SystemApi {
                 }
             });
         }
+        return skillId;
+    }
 
-        const message = await actor.rollSkill(skillId);
-        if(!message){
-            return null
+    /**
+     * pf1 12: the id of a skill item of the actor. An old id (e.g. "acr", "crf.subSkills.alchemy") pf1 converts itself;
+     * a custom skill is found by its name.
+     */
+    _skillIdV12(actor, skillId: string): string {
+        const skills: Map<string, any> | undefined = actor.skills;
+        if (!skills || skills.has(skillId)) return skillId;
+        const name = skillId.toLowerCase().trim();
+        for (const [id, skill] of skills) {
+            if (skill.name?.toLowerCase().trim() === name) return id;
         }
-        return message.rolls[0];
+        return skillId;
+    }
+
+    /** pf1 11 returns the ChatMessage, pf1 12 {roll, message}; nothing when the roll dialog was closed */
+    _rollOf(result): any {
+        if (!result) return null;
+        if (result.roll) return result.roll;
+        return (result.rolls ?? result.message?.rolls)?.[0] ?? null;
     }
 
     async actorRollAbility(actor, abilityId){
-        const message =  await actor.rollAbilityTest(abilityId);
-        if(!message){
-            return null
-        }
-        return message.rolls[0];
+        // pf1 12: actor.rollAbilityTest is deprecated and returns nothing
+        const result = actor.system.rollAbility
+            ? await actor.system.rollAbility(abilityId)
+            : await actor.rollAbilityTest(abilityId);
+        return this._rollOf(result);
     }
 
     actorCurrenciesGet(actor):Currencies {
@@ -54,6 +94,10 @@ export class Pf1 implements SystemApi {
     }
 
     actorSheetAddTab(sheet, html, actor, tabData:{ id: string, label: string, html: string }, tabBody:string):void {
+        if (this.isV12) {
+            this._actorSheetAddTabV12(sheet, html, tabData, tabBody);
+            return;
+        }
         const tabs = $(html).find('nav[data-group="primary"]');
         const tabItem = $('<a class="item" data-tab="' + tabData.id + '" title="' + tabData.label + '">'+tabData.html+'</a>');
         tabs.append(tabItem);
@@ -63,11 +107,36 @@ export class Pf1 implements SystemApi {
         tabContent.append(tabBody);
     }
 
+    /** pf1 12 (ApplicationV2): the tabs are sections next to the primary navigation */
+    _actorSheetAddTabV12(sheet, html, tabData:{ id: string, label: string, html: string }, tabBody:string):void {
+        const root = $(html);
+        root.find(".bsa-pf1-tab").remove();
+        const nav = root.find('nav.tabs[data-group="primary"]').first();
+        const active = sheet.tabGroups?.primary === tabData.id ? " active" : "";
+        nav.append($('<a class="item bsa-pf1-tab' + active + '" data-action="tab" data-group="primary" data-tab="' + tabData.id
+            + '" data-tooltip="' + tabData.label + '">' + tabData.html + '</a>'));
+        const tabContent = $('<section class="tab bsa-pf1-tab flexcol' + active + '" data-group="primary" data-tab="' + tabData.id + '"></section>');
+        const lastTab = nav.parent().children('.tab[data-group="primary"]').last();
+        if (lastTab.length) lastTab.after(tabContent); else nav.parent().append(tabContent);
+        tabContent.append(tabBody);
+    }
+
     get actorSheetTabSelector():string{
         return 'nav[data-group="primary"] [data-tab]';
     }
 
     itemSheetReplaceContent(app, html, element):void {
+        html = $(html);
+        if (this.isV12) {
+            // pf1 12 (ApplicationV2): header and sidebar stay, navigation and tabs are replaced
+            html.find('nav.sheet-navigation').remove();
+            const tabs = html.find('.tab[data-group="primary"]');
+            const content = $('<section class="bsa-pf1-item-content flexrow"></section>');
+            if (tabs.length) tabs.first().before(content); else html.find(".window-content").append(content);
+            tabs.remove();
+            content.append(element);
+            return;
+        }
         html.find('.sheet-navigation').remove();
         var properties = html.find('.item-properties').clone();
         const sheetBody = html.find('.primary-body');
@@ -79,7 +148,7 @@ export class Pf1 implements SystemApi {
 
     get configSkills():SkillConfig[] {
         const customSkillString: string = Settings.customSkills();
-        const skills = Object.entries(CONFIG["PF1"].skills).map(skills => {
+        const skills = this.isV12 ? this._configSkillsV12() : Object.entries(CONFIG["PF1"].skills).map(skills => {
             return {
                 id: skills[0],
                 label: skills[1] as string
@@ -91,11 +160,30 @@ export class Pf1 implements SystemApi {
         return skills;
     }
 
+    /** pf1 12: the skills of the skill packs the world uses (pf1 reads them when the world is ready) */
+    _configSkillsV12(): SkillConfig[] {
+        const packs = (globalThis as any).pf1?.utils?.packs;
+        const cache = packs?.skills;
+        if (!cache) {
+            void packs?.generateSkillCache?.();
+            return [];
+        }
+        const setting = (game as any).settings.get("pf1", "skills") ?? {};
+        const used = (skill) =>
+            !skill.extra ||
+            (skill.pack === "pf1.skills-background" && setting.background) ||
+            (skill.pack === "pf1.skills-consolidated" && setting.consolidated);
+        return Object.entries(cache)
+            .filter(([, skill]) => used(skill))
+            .map(([id, skill]: [string, any]) => ({ id, label: skill.fullName ?? skill.label }));
+    }
+
     get configAbilities():AbilityConfig[] {
-        return Object.entries(CONFIG["PF1"].abilitiesShort).map(ab => {
+        // CONFIG.PF1.abilities holds the i18n keys of the names in pf1 11 and 12
+        return Object.entries(CONFIG["PF1"].abilities).map(([id, label]) => {
             return {
-                id: ab[0],
-                label: (game as any)["i18n"].localize("PF1.Ability"+ab[1])
+                id,
+                label: (game as any)["i18n"].localize(label as string)
             };
         });
     }
@@ -133,7 +221,8 @@ export class Pf1 implements SystemApi {
     }
 
     get itemPriceAttribute(): string {
-        return "system.price";
+        // pf1 12: the price is {base, unit}
+        return this.isV12 ? "system.price.base" : "system.price";
     }
 
     get itemQuantityAttribute(): string {

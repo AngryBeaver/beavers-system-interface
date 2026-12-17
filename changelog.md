@@ -1,3 +1,7 @@
+## 2.7.1
+- pf1: works with pf1 12 (Foundry 14) again, pf1 11 (Foundry 13) stays supported. pf1 12 keeps skills as items, changed its rolls, its item price and its sheets (ApplicationV2): skill and ability checks roll again, the skill list shows the skills of the world (with the custom skills), the crafting tab shows on the actor sheet, the item price is read again. Recipes made with pf1 11 keep their skill (e.g. "acr" is Acrobatics)
+- pf1: the ability check shows the names of the abilities (showed the translation key)
+
 ## 2.7.0
 - the result of a check has a margin: how far the roll was above (+) or below (-) what it needed, in the system's own measure (`TestResult.margin`, a number; empty where a system has none, e.g. IncrementStep). Beaver's Crafting 5.2 passes it on to recipe code as `info.result.margin`
   - total − DC: dnd5e (skill, ability, tool), a5e, pf1, pf2e, sf2e, cyberpunk-red-core, swnr, projectfu, daggerheart (total − difficulty), swade (total − target number)
