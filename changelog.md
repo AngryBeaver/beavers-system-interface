@@ -1,3 +1,7 @@
+## 2.8.1
+- coins added without exchange (`actorCurrenciesAdd(actor, currencies, false)`) to an actor that has none of that coin
+  yet: it got nothing (pf1, a new character) or a coin item with an invalid quantity (pf2e). A missing coin counts 0 now
+
 ## 2.8.0
 - every system adapter is now built in: the modules bsa-D35E, bsa-dnd4e, bsa-fallout and bsa-sfrpg are no longer needed and can be uninstalled; no longer recommended
 - D35E: included, was bsa-D35E 1.1.0

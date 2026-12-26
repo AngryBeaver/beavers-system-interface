@@ -263,7 +263,8 @@ export class CoreSystem implements BeaverSystem {
   _currenciesSumExact(source: Currencies, add: Currencies): Currencies {
     let resultCurrencies = {};
     for (const [key, value] of Object.entries(add)) {
-      const sum = source[key] + value;
+      // a coin the actor has none of yet counts 0 (a new pf1 character has no currency, a pf2e actor no coin items)
+      const sum = (Number(source?.[key]) || 0) + (Number(value) || 0);
       if (sum < 0) {
         throw new Error((game as foundry.Game)["i18n"].localize("beaversSystemInterface.NotEnoughMoney"));
       }
