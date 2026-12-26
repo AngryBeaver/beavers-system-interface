@@ -40,7 +40,8 @@ export class Pf2e implements SystemApi {
                 const list = beaversSystemInterface.itemListComponentFind(actor.items,currencyComponent);
                 let foundQuantity = 0;
                 list.components.forEach(c=>{foundQuantity+=c.quantity});
-                currencyComponent.quantity = currencies[currencyId]-foundQuantity;
+                // a coin not given stays as it is
+                currencyComponent.quantity = (currencies[currencyId] ?? foundQuantity)-foundQuantity;
                 componentList.push(currencyComponent);
             } else {
                 console.error("Currency not found plz report this so bsa-pf2e can be adapted again", currencyId);

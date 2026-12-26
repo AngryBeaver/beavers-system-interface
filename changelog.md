@@ -1,3 +1,8 @@
+## 2.8.2
+- coins added without exchange (`actorCurrenciesAdd(actor, currencies, false)`): the coins not added stay as the
+  actor has them. pf2e stores every coin: an actor without coin items still got a coin item with an invalid quantity
+- pf2e: storing coins leaves a coin that is not given as it is
+
 ## 2.8.1
 - coins added without exchange (`actorCurrenciesAdd(actor, currencies, false)`) to an actor that has none of that coin
   yet: it got nothing (pf1, a new character) or a coin item with an invalid quantity (pf2e). A missing coin counts 0 now

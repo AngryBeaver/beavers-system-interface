@@ -261,7 +261,8 @@ export class CoreSystem implements BeaverSystem {
     return beaversSystemInterface.currencyToCurrencies(result);
   }
   _currenciesSumExact(source: Currencies, add: Currencies): Currencies {
-    let resultCurrencies = {};
+    // the coins not added stay as the actor has them (an adapter may store every coin: pf2e)
+    let resultCurrencies = { ...(source ?? {}) };
     for (const [key, value] of Object.entries(add)) {
       // a coin the actor has none of yet counts 0 (a new pf1 character has no currency, a pf2e actor no coin items)
       const sum = (Number(source?.[key]) || 0) + (Number(value) || 0);
