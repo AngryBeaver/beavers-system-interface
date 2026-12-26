@@ -153,4 +153,21 @@ export class Wfrp4e implements SystemApi {
 
     }
 
+    // the only wfrp4e actor type created without the dialog "Add Basic Skills"; coins are items, so their
+    // encumbrance comes with the items
+    get configStashActorType(): string {
+        return "vehicle";
+    }
+
+    get configWeightUnit(): string {
+        return "enc";
+    }
+
+    itemWeightGet(item): number {
+        return Number(item?.system?.encumbrance?.value) || 0;
+    }
+
+    itemWeightUpdate(weight: number): object {
+        return {"system.encumbrance.value": weight};
+    }
 }

@@ -172,4 +172,8 @@ export class CyberpunkRedCore implements SystemApi {
     }
 
 
+    // Cyberpunk RED's items have no weight
+    get configStashActorType(): string {
+        return "container";
+    }
 }

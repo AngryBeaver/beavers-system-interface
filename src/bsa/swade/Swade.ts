@@ -108,4 +108,20 @@ export class Swade implements SystemApi {
         return "system.quantity";
     }
 
+    get configStashActorType(): string {
+        return "npc";
+    }
+
+    // pounds; currency weighs nothing
+    get configWeightUnit(): string {
+        return "lb";
+    }
+
+    itemWeightGet(item): number {
+        return Number(item?.system?.weight) || 0;
+    }
+
+    itemWeightUpdate(weight: number): object {
+        return {"system.weight": weight};
+    }
 }

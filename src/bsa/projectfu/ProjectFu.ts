@@ -164,4 +164,8 @@ export class ProjectFu implements SystemApi {
   get itemQuantityAttribute(): string {
     return "system.quantity.value";
   }
+    // Project FU has a stash actor type of its own; items have no weight
+    get configStashActorType(): string {
+        return "stash";
+    }
 }

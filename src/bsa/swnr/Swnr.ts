@@ -206,6 +206,22 @@ export class SWNR implements SystemApi {
   get itemQuantityAttribute(): string {
     return "system.quantity";
   }
+    get configStashActorType(): string {
+        return "npc";
+    }
+
+    // encumbrance points; credits weigh nothing
+    get configWeightUnit(): string {
+        return "enc";
+    }
+
+    itemWeightGet(item): number {
+        return Number(item?.system?.encumbrance) || 0;
+    }
+
+    itemWeightUpdate(weight: number): object {
+        return {"system.encumbrance": weight};
+    }
 }
 
 class Deferred {

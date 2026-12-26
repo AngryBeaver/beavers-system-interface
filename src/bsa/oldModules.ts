@@ -4,7 +4,7 @@
 const NAMESPACE = "beavers-system-interface";
 const SETTING = "oldModuleNotice";
 /** built-in adapters whose old module had settings: they stay, now in the settings of Beaver's System Interface */
-const WITH_SETTINGS = ["pf1", "swade", "wfrp4e"];
+const WITH_SETTINGS = ["pf1", "swade", "wfrp4e", "sfrpg"];
 
 export function registerOldModuleSetting() {
   (game as any).settings.register(NAMESPACE, SETTING, {

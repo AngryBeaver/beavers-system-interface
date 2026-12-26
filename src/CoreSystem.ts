@@ -666,6 +666,42 @@ export class CoreSystem implements BeaverSystem {
     }
   }
 
+  /**
+   * Actor type that can hold any physical item (e.g. a hidden actor for a shared stash). The adapter's type, or else
+   * the first the system has of: stash, loot, container, npc, npc2, vehicle, character; else its first actor type.
+   */
+  get configStashActorType(): string {
+    const types: string[] = ((game as any).documentTypes?.Actor ?? Object.keys(CONFIG.Actor?.dataModels ?? {}))
+      .filter((t: string) => t !== "base");
+    const own = this._implementation?.configStashActorType;
+    if (own && types.includes(own)) return own;
+    const guess = ["stash", "loot", "container", "npc", "npc2", "vehicle", "character"];
+    return guess.find((t) => types.includes(t)) ?? types[0];
+  }
+
+  /** unit of itemWeightGet and currenciesWeight; empty when the system's items have no weight (or no adapter says) */
+  get configWeightUnit(): string {
+    return this._implementation?.configWeightUnit ?? "";
+  }
+
+  /** weight of one unit of the item in configWeightUnit; 0 without an adapter that knows it */
+  itemWeightGet(item: any): number {
+    if (!item || this._implementation?.itemWeightGet === undefined) return 0;
+    return Number(this._implementation.itemWeightGet(item)) || 0;
+  }
+
+  /** update data that gives an item this weight per unit; empty without an adapter that knows it */
+  itemWeightUpdate(weight: number): object {
+    if (this._implementation?.itemWeightUpdate === undefined) return {};
+    return this._implementation.itemWeightUpdate(weight);
+  }
+
+  /** weight of these coins as the system counts them; 0 without an adapter that knows it */
+  currenciesWeight(currencies: Currencies): number {
+    if (this._implementation?.currenciesWeight === undefined) return 0;
+    return Number(this._implementation.currenciesWeight(currencies ?? {})) || 0;
+  }
+
   async uiDialogSelect(data: SelectData): Promise<string> {
     return SelectDialog.promise(data);
   }

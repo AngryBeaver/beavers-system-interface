@@ -126,4 +126,8 @@ export class Daggerheart implements SystemApi {
   get itemQuantityAttribute(): string {
     return "system.quantity";
   }
+    // the only Daggerheart actor type that takes every item; items have no weight
+    get configStashActorType(): string {
+        return "character";
+    }
 }

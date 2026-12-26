@@ -99,4 +99,23 @@ export class Sf2e implements SystemApi {
         return "system.quantity";
     }
 
+    // sf2e's loot actor type; credits weigh nothing
+    get configStashActorType(): string {
+        return "loot";
+    }
+
+    get configWeightUnit(): string {
+        return "bulk";
+    }
+
+    // bulk of one item: light bulk is 0.1; "per" items share the value
+    itemWeightGet(item): number {
+        const bulk = item?.system?.bulk;
+        return (Number(bulk?.value) || 0) / (Number(bulk?.per) || 1);
+    }
+
+    itemWeightUpdate(weight: number): object {
+        const bulk = weight >= 1 ? Math.round(weight) : weight > 0 ? 0.1 : 0;
+        return {"system.bulk.value": bulk};
+    }
 }

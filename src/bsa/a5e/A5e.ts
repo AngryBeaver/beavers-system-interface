@@ -184,4 +184,25 @@ export class A5e implements SystemApi {
         return "system.quantity";
     }
 
+    get configStashActorType(): string {
+        return "npc";
+    }
+
+    // pounds; coins as a5e counts them: only with its setting "currency weight", 50 a pound
+    get configWeightUnit(): string {
+        return "lb";
+    }
+
+    itemWeightGet(item): number {
+        return Number(item?.system?.weight) || 0;
+    }
+
+    itemWeightUpdate(weight: number): object {
+        return {"system.weight": weight};
+    }
+
+    currenciesWeight(currencies: Currencies): number {
+        if (!(game as any).settings.get("a5e", "currencyWeight")) return 0;
+        return Object.values(currencies ?? {}).reduce((w: number, n) => w + (Number(n) || 0) * 0.02, 0);
+    }
 }

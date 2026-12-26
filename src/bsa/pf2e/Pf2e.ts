@@ -143,6 +143,25 @@ export class Pf2e implements SystemApi {
         return "system.quantity";
     }
 
+    // pf2e has a loot actor type; coins are items, so their bulk comes with the items
+    get configStashActorType(): string {
+        return "loot";
+    }
+
+    get configWeightUnit(): string {
+        return "bulk";
+    }
+
+    // bulk of one item: light bulk is 0.1; "per" items share the value (e.g. coins)
+    itemWeightGet(item): number {
+        const bulk = item?.system?.bulk;
+        return (Number(bulk?.value) || 0) / (Number(bulk?.per) || 1);
+    }
+
+    itemWeightUpdate(weight: number): object {
+        const bulk = weight >= 1 ? Math.round(weight) : weight > 0 ? 0.1 : 0;
+        return {"system.bulk.value": bulk};
+    }
 }
 let currencyItems:Record<"cp"|"sp"|"gp"|"pp",any> = {
    cp:undefined,

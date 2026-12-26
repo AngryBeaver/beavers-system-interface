@@ -21,19 +21,23 @@ BSI.
 
 [Supported systems](https://github.com/AngryBeaver/beavers-system-interface/wiki/BSA-x-links) 
 
-**Built-in BSA-X:** some system adapters are included in Beaver's System Interface itself, no extra module needed:
+**Built-in BSA-X:** every system adapter is included in Beaver's System Interface itself, no extra module needed:
 
 | System | id | was |
 |---|---|---|
 | Call of Cthulhu 7th Edition | `CoC7` | – (built in from the start) |
 | Cyberpunk RED | `cyberpunk-red-core` | bsa-cyberpunk-red-core |
 | Daggerheart | `daggerheart` | – (new) |
+| Dungeons & Dragons 3.5 | `D35E` | bsa-D35E |
+| Dungeons & Dragons 4th Edition | `dnd4e` | bsa-dnd4e |
 | Dungeons & Dragons Fifth Edition | `dnd5e` | bsa-dnd5e |
 | Level Up: Advanced 5th Edition | `a5e` | bsa-a5e |
 | Fabula Ultima | `projectfu` | bsa-projectfu |
+| Fallout 2d20 | `fallout` | bsa-fallout |
 | Pathfinder First Edition | `pf1` | bsa-pf1 |
 | Pathfinder Second Edition | `pf2e` | bsa-pf2e |
 | Savage Worlds Adventure Edition | `swade` | bsa-swade |
+| Starfinder | `sfrpg` | bsa-sfrpg |
 | Starfinder Second Edition | `sf2e` | – (new) |
 | Stars Without Number Revised | `swnr` | bsa-swnr |
 | Warhammer Fantasy Roleplay 4th / 5th Edition | `wfrp4e` | bsa-wfrp4e |
@@ -48,6 +52,29 @@ implementation and its test types are ignored (see the browser console). You can
 - roll on skill,abilities
 - UI Dialog Selectbox
 - TokenMovement
+- weight of items and coins, and an actor type that holds any item (e.g. for a shared stash)
+
+### Weight and a stash actor
+
+| | |
+|---|---|
+| `configStashActorType` | an actor type of the system that takes every physical item. The adapter's, else the first the system has of stash, loot, container, npc, npc2, vehicle, character |
+| `configWeightUnit` | the unit of the weights below, e.g. `lb`, `kg`, `bulk`, `enc`; empty when the system's items have no weight |
+| `itemWeightGet(item)` | the weight of one unit of the item (not times its quantity); light bulk counts 0.1 |
+| `itemWeightUpdate(weight)` | the update data that gives an item this weight, e.g. `{"system.weight.value": 3, "system.weight.units": "lb"}` |
+| `currenciesWeight(currencies)` | what these coins weigh, as the system counts them (with dnd5e's, a5e's or dnd4e's setting "currency weight", pf1's coin divisor); 0 where coins weigh nothing or are items |
+
+| System | Stash actor type | Weight |
+|---|---|---|
+| a5e, dnd5e, swade, pf1, D35E, fallout | `npc` | pounds (dnd5e: kilograms with its metric setting) |
+| dnd4e | `NPC` | pounds |
+| pf2e, sf2e | `loot` | bulk |
+| sfrpg | `npc2` | bulk |
+| swnr | `npc` | encumbrance |
+| wfrp4e | `vehicle` | encumbrance |
+| CoC7, cyberpunk-red-core | `container` | – |
+| projectfu | `stash` | – |
+| daggerheart | `character` | – |
 ## How to work with this
 ### Setup
 - register your module to BSI

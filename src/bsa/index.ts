@@ -18,6 +18,10 @@ import { pf1 } from "./pf1/index.js";
 import { swade } from "./swade/index.js";
 import { wfrp4e } from "./wfrp4e/index.js";
 import { sf2e } from "./sf2e/index.js";
+import { d35e } from "./D35E/index.js";
+import { dnd4e } from "./dnd4e/index.js";
+import { fallout } from "./fallout/index.js";
+import { sfrpg } from "./sfrpg/index.js";
 
 export interface BuiltinBsa {
   /** game.system.id this adaptation is for, also the directory name */
@@ -27,7 +31,7 @@ export interface BuiltinBsa {
   testClasses: () => TestClass<any>[];
 }
 
-const BUILTIN: BuiltinBsa[] = [coc7, projectfu, swnr, dnd5e, pf2e, cyberpunkRedCore, daggerheart, a5e, pf1, swade, wfrp4e, sf2e];
+const BUILTIN: BuiltinBsa[] = [coc7, projectfu, swnr, dnd5e, pf2e, cyberpunkRedCore, daggerheart, a5e, pf1, swade, wfrp4e, sf2e, d35e, dnd4e, fallout, sfrpg];
 
 export function builtinBsa(systemId: string): BuiltinBsa | undefined {
   return BUILTIN.find((b) => b.system === systemId);

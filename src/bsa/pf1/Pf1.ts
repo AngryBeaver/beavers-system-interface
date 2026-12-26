@@ -229,4 +229,32 @@ export class Pf1 implements SystemApi {
         return "system.quantity";
     }
 
+    get configStashActorType(): string {
+        return "npc";
+    }
+
+    // pounds, as pf1 stores them; coins as pf1 counts them: its house rule "coin divisor" (50, 0 = weightless)
+    get configWeightUnit(): string {
+        return "lb";
+    }
+
+    itemWeightGet(item): number {
+        const weight = item?.system?.weight;
+        return Number(typeof weight === "object" ? weight?.value : weight) || 0;
+    }
+
+    itemWeightUpdate(weight: number): object {
+        return {"system.weight.value": weight};
+    }
+
+    currenciesWeight(currencies: Currencies): number {
+        let divisor = 50;
+        try {
+            divisor = Number((game as any).settings.get("pf1", "coinWeight"));
+        } catch (e) {
+            // older pf1: the rule of the book
+        }
+        if (!divisor) return 0;
+        return Object.values(currencies ?? {}).reduce((w: number, n) => w + (Number(n) || 0), 0) / divisor;
+    }
 }

@@ -26,6 +26,16 @@ declare global {
         itemQuantityAttribute: string,
         itemPriceAttribute: string,
         itemSheetReplaceContent?: (app:any, html:any, element:any) => void;
+        /** actor type of the system that can hold any physical item, e.g. a hidden actor for a shared stash */
+        configStashActorType?: string;
+        /** unit of itemWeightGet and currenciesWeight, e.g. "lb", "bulk"; empty when items have no weight */
+        configWeightUnit?: string;
+        /** weight of one unit of the item (not times its quantity), in configWeightUnit */
+        itemWeightGet?: (item:any) => number;
+        /** the update data that gives an item this weight per unit, e.g. {"system.weight.value": 3} */
+        itemWeightUpdate?: (weight:number) => object;
+        /** weight of these coins, as the system counts them (0 when coins weigh nothing or are items) */
+        currenciesWeight?: (currencies: Currencies) => number;
     }
 
     interface BeaverSystem extends SystemApi {
@@ -53,6 +63,11 @@ declare global {
         objectAttributeSet: (obj: any, attribute: string, value:any) => void,
         itemListComponentFind: (itemList:any, component: ComponentData) => { components: Component[], quantity: number },
         uiDialogSelect: (data: SelectData) => Promise<string>
+        configStashActorType: string,
+        configWeightUnit: string,
+        itemWeightGet: (item:any) => number,
+        itemWeightUpdate: (weight:number) => object,
+        currenciesWeight: (currencies: Currencies) => number,
     }
 
     interface Extension {

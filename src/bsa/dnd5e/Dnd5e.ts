@@ -154,6 +154,43 @@ export class Dnd5e implements SystemApi {
         return "system.quantity";
     }
 
+    get configStashActorType(): string {
+        return "npc";
+    }
+
+    /** the world's weight unit: lb, or kg with dnd5e's setting for metric weights */
+    get configWeightUnit(): string {
+        try {
+            return (game as any).settings.get("dnd5e", "metricWeightUnits") ? "kg" : "lb";
+        } catch (e) {
+            return "lb";
+        }
+    }
+
+    // weight is {value, units} since dnd5e 4, a number before; converted into the world's unit
+    itemWeightGet(item): number {
+        const weight = item?.system?.weight;
+        const value = Number(typeof weight === "object" ? weight?.value : weight) || 0;
+        const units = CONFIG["DND5E"]?.weightUnits;
+        const from = units?.[weight?.units]?.conversion ?? 1;
+        const to = units?.[this.configWeightUnit]?.conversion ?? 1;
+        return value * from / to;
+    }
+
+    itemWeightUpdate(weight: number): object {
+        if (!CONFIG["DND5E"]?.weightUnits) return {"system.weight": weight};
+        return {"system.weight.value": weight, "system.weight.units": this.configWeightUnit};
+    }
+
+    // as dnd5e counts them: only with its setting "currency weight"; 50 coins a pound, 110 a kilogram
+    currenciesWeight(currencies: Currencies): number {
+        const g = game as any;
+        if (!g.settings.get("dnd5e", "currencyWeight")) return 0;
+        const count = Object.values(currencies ?? {}).reduce((c: number, n) => c + Math.max(Number(n) || 0, 0), 0);
+        const per = CONFIG["DND5E"]?.encumbrance?.currencyPerWeight;
+        const divisor = typeof per === "object" ? (this.configWeightUnit === "kg" ? per.metric : per.imperial) : (per || 50);
+        return count / divisor;
+    }
 }
 
 export function fixReadySetRoll(roll){

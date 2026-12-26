@@ -135,4 +135,8 @@ export class CoC7 implements SystemApi {
     if (header.length) content.append(header);
     content.append(element);
   }
+    // CoC7 has a container actor type; items there have no weight that counts
+    get configStashActorType(): string {
+        return "container";
+    }
 }

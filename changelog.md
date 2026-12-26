@@ -1,3 +1,18 @@
+## 2.8.0
+- every system adapter is now built in: the modules bsa-D35E, bsa-dnd4e, bsa-fallout and bsa-sfrpg are no longer needed and can be uninstalled; no longer recommended
+- D35E: included, was bsa-D35E 1.1.0
+- dnd4e: included, was bsa-dnd4e 1.3.0
+- fallout: included, was bsa-fallout 2.1.0
+- sfrpg: included, was bsa-sfrpg 1.2.0. The profession skills stay (now in the settings of Beaver's System Interface)
+- D35E, dnd4e, sfrpg: the result of a check has a margin (total − DC); a roll dialog closed without rolling no longer throws, the check can be rolled again
+- fallout: the result of a skill check has a margin (successes above or below the ones needed); a roll dialog closed without rolling no longer throws
+- weight and a stash actor, for modules that keep items for a party (e.g. a shared stash): `configStashActorType` (an actor type that takes every physical item), `configWeightUnit`, `itemWeightGet(item)`, `itemWeightUpdate(weight)` and `currenciesWeight(currencies)`. Every built-in adapter has them; without an adapter the actor type is guessed (stash, loot, container, npc, npc2, vehicle, character) and items weigh 0
+  - pounds: a5e, D35E, dnd4e, fallout, pf1, swade; dnd5e in pounds or, with its metric setting, kilograms
+  - bulk: pf2e, sf2e, sfrpg (light bulk counts 0.1)
+  - encumbrance: swnr, wfrp4e
+  - no weight: CoC7, cyberpunk-red-core, daggerheart, projectfu
+  - coins weigh as the system counts them: dnd5e, a5e and dnd4e with their setting "currency weight", pf1 by its coin divisor; coins that are items (pf2e, wfrp4e) weigh as items
+
 ## 2.7.1
 - pf1: works with pf1 12 (Foundry 14) again, pf1 11 (Foundry 13) stays supported. pf1 12 keeps skills as items, changed its rolls, its item price and its sheets (ApplicationV2): skill and ability checks roll again, the skill list shows the skills of the world (with the custom skills), the crafting tab shows on the actor sheet, the item price is read again. Recipes made with pf1 11 keep their skill (e.g. "acr" is Acrobatics)
 - pf1: the ability check shows the names of the abilities (showed the translation key)
